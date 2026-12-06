@@ -1,0 +1,64 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}{% block content %}
+<div class="card"><h1 style="margin-top:0">{{ r.title if r else "AQU-01 Anoxic Event Prediction" }}</h1>
+<form method="post" action="{{ url_for('run') }}">{{ run_form.hidden_tag() }}<button class="btn" type="submit">{{ "Refresh Results" if r else "Run Analysis" }}</button></form>
+<p class="mut">Pressing the button reruns all eight pipeline stages on the original files.</p></div>
+{% if not r %}<div class="card">No results yet. Press <b>Run Analysis</b>.</div>{% else %}
+{% set L = r.log %}{% set R = r.results %}
+<div class="grid">
+<div class="card kpi"><span class="mut">Topic ID</span><b>{{ r.topic_id }}</b></div>
+<div class="card kpi"><span class="mut">Observations (final)</span><b>{{ "{:,}".format(r.n_obs) }}</b></div>
+<div class="card kpi"><span class="mut">Subset</span><b style="font-size:1.1rem">{{ r.subset }}</b></div>
+<div class="card kpi"><span class="mut">Processing time</span><b>{{ r.timing.Total }} s</b></div></div>
+<div class="card"><p><b>Dataset source:</b> <a href="{{ r.dataset_url }}">{{ r.dataset_url }}</a> ({{ r.license }})</p>
+<p class="mut">Period {{ r.period[0] }} to {{ r.period[1] }} · generated {{ r.generated }}</p></div>
+
+<div class="card"><h2>Cleaning summary</h2><div class="scroll"><table>
+<tr><td>Rows loaded</td><td>{{ "{:,}".format(L.rows_loaded) }}</td></tr>
+<tr><td>Excluded: date-only or unparseable timestamp</td><td>{{ L.excluded_bad_timestamp }}</td></tr>
+<tr><td>Values converted to missing (non-numeric)</td><td>{{ L.values_coerced_to_nan }}</td></tr>
+<tr><td>Duplicate readings removed</td><td>{{ L.duplicates_removed }}</td></tr>
+<tr><td>Missing DO before cleaning</td><td>{{ L.missing_do_before }}</td></tr>
+<tr><td>Out-of-range DO set missing (outside 0 to 20)</td><td>{{ L.out_of_range_set_missing.do }}</td></tr>
+<tr><td><b>Final row count</b></td><td><b>{{ "{:,}".format(L.rows_final) }}</b> ({% for k,v in L.rows_final_by_pond.items() %}{{ k }}: {{ "{:,}".format(v) }}{% if not loop.last %}, {% endif %}{% endfor %})</td></tr></table></div></div>
+
+<div class="card"><h2>Cleaned-data preview (first 10 rows)</h2><div class="scroll"><table>
+<tr>{% for k in r.preview[0].keys() if k not in ('raw_time','date_only') %}<th>{{ k }}</th>{% endfor %}</tr>
+{% for row in r.preview %}<tr>{% for k,v in row.items() if k not in ('raw_time','date_only') %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}</table></div></div>
+
+<div class="card"><h2>Descriptive statistics</h2><div class="scroll"><table>
+<tr><th>Pond</th><th>Variable</th><th>n</th><th>Mean</th><th>Median</th><th>Std</th><th>Variance</th></tr>
+{% for d in R.descriptive if d.variable in ('do','temperature') %}<tr><td>{{ d.pond }}</td><td>{{ d.variable }}</td><td>{{ "{:,}".format(d.count) }}</td><td>{{ "%.2f"|format(d.mean) }}</td><td>{{ "%.2f"|format(d.median) }}</td><td>{{ "%.2f"|format(d.std) }}</td><td>{{ "%.2f"|format(d.variance) }}</td></tr>{% endfor %}</table></div>
+<p class="note">Sample statistics (ddof = 1). Mean above median for DO means a long upper tail.</p></div>
+
+<div class="card"><h2>Distribution and outliers (DO)</h2><div class="scroll"><table>
+<tr><th>Pond</th><th>Skewness</th><th>Range</th><th>IQR</th><th>Outliers (IQR rule)</th><th>%</th></tr>
+{% for d in R.distribution if d.variable=='do' %}{% set o = (R.outliers|selectattr('pond','equalto',d.pond)|selectattr('variable','equalto','do')|list)[0] %}
+<tr><td>{{ d.pond }}</td><td>{{ "%.2f"|format(d.skewness) }}</td><td>{{ "%.2f"|format(d.range) }}</td><td>{{ "%.2f"|format(d.iqr) }}</td><td>{{ o.n_low + o.n_high }}</td><td>{{ "%.2f"|format(o.pct) }}</td></tr>{% endfor %}</table></div>
+<p class="note">Positive skewness means the right tail is longer; flagged points are checked, not automatically deleted.</p></div>
+
+<div class="card"><h2>Low-DO events (hourly mean &lt; 3 mg/L)</h2><div class="scroll"><table>
+<tr><th>Pond</th><th>Hours observed</th><th>Low-DO hours</th><th>% low</th><th>Events</th><th>Longest (h)</th></tr>
+{% for e in R.events %}<tr><td>{{ e.pond }}</td><td>{{ e.hours_observed }}</td><td>{{ e.low_do_hours }}</td><td>{{ "%.1f"|format(e.pct_low) }}
+<div class="meter"><i style="width:{{ [e.pct_low,100]|min }}%"></i></div></td><td>{{ e.events }}</td><td>{{ e.longest_hours }}</td></tr>{% endfor %}</table></div></div>
+
+<div class="card"><h2>Group comparison</h2>{% set G = R.groups %}
+<p>{{ G.a }} (n = {{ "{:,}".format(G.n_a) }}) vs {{ G.b }} (n = {{ "{:,}".format(G.n_b) }}): mean DO difference {{ "%.2f"|format(G.mean_diff) }} mg/L, Welch t = {{ "%.1f"|format(G.t) }}, Cohen's d = {{ "%.2f"|format(G.cohens_d) }}.</p>
+<p class="note">Readings are autocorrelated, so t overstates certainty; the effect size d is the safer number.</p></div>
+
+<div class="card"><h2>Correlation (Spearman, DO row)</h2><div class="scroll"><table>
+<tr><th>Pond</th>{% for b in ['temperature','ph','turbidity'] %}<th>{{ b }}</th>{% endfor %}</tr>
+{% for pond, m in R.correlation.items() %}<tr><td>{{ pond }}</td>{% for b in ['temperature','ph','turbidity'] %}<td>{{ "%.2f"|format(m['do'][b]) if m['do'][b] is not none else 'undefined' }}</td>{% endfor %}</tr>{% endfor %}</table></div></div>
+
+<div class="card"><h2>Next-hour screening</h2><div class="scroll"><table>
+<tr><th>Pond</th><th>Hour pairs</th><th>Next hour low (%)</th><th>Rho (DO now)</th><th>Rho (temp now)</th><th>Low next if DO now &lt; 4 (%)</th></tr>
+{% for e in R.lead %}<tr><td>{{ e.pond }}</td><td>{{ e.n_pairs }}</td><td>{{ "%.1f"|format(e.next_low_rate_pct) }}</td><td>{{ "%.2f"|format(e.spearman_do_now_vs_next_low) }}</td><td>{{ "%.2f"|format(e.spearman_temp_now_vs_next_low) }}</td><td>{{ "%.1f"|format(e.hit_rate_if_do_now_below_4_pct) }}</td></tr>{% endfor %}</table></div></div>
+
+<div class="card"><h2>Graphs</h2><div class="grid">
+{% for f,c in [('fig1_do_histogram.png','Right-skewed DO; the dashed line marks 3 mg/L.'),('fig2_do_boxplot.png','Boxes show the IQR; dots are IQR-rule outliers.'),('fig3_risk_by_hour.png','Risk is spread across all hours in both ponds; Pond 4 is higher at every hour.')] %}
+<figure style="margin:0"><img class="fig" src="{{ url_for('outputs', kind='static', name=f) }}" alt="{{ f }}"><figcaption class="mut">{{ c }}</figcaption></figure>{% endfor %}</div></div>
+
+<div class="card"><h2>Animations</h2>
+{% for f,t,c in [('anim1_daily_profile.html','Daily DO profile','Press Play: each frame is one day; watch the dip drop under the red line.'),('anim2_do_vs_temperature.html','DO vs temperature','Press Play: each frame is one week of hourly points.')] %}
+<h3>{{ t }}</h3><p class="mut">{{ c }}</p><iframe src="{{ url_for('outputs', kind='animations', name=f) }}" title="{{ t }}"></iframe>{% endfor %}</div>
+<div class="card"><h2>Processing time by stage</h2><div class="scroll"><table><tr>{% for k in r.timing %}<th>{{ k }}</th>{% endfor %}</tr><tr>{% for v in r.timing.values() %}<td>{{ v }} s</td>{% endfor %}</tr></table></div></div>
+{% endif %}{% endblock %}

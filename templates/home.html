@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<div class="hero"><h1 style="margin:0">Anoxic Event Prediction</h1><p>Topic AQU-01 · Aquaculture and Hydrobiology. Screening low dissolved-oxygen risk in two aquaponics catfish ponds from IoT sensor data.</p></div>
+<div class="grid"><div class="card"><h3>Research dashboard</h3><p>Statistics, three graphs and two playable animations.</p></div>
+<div class="card"><h3>Pipeline</h3><p>Load, Standardize, Filter, Clean, Analyze, Visualize, Present, Export.</p></div>
+<div class="card"><h3>Start</h3>{% if current_user.is_authenticated %}<a class="btn" href="{{ url_for('dashboard') }}">Open dashboard</a>{% else %}<a class="btn" href="{{ url_for('signup') }}">Sign up</a> <a href="{{ url_for('signin') }}">or sign in</a>{% endif %}</div></div>{% endblock %}

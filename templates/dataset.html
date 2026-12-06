@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Dataset{% endblock %}{% block content %}
+<div class="card"><h1>Dataset and analysis view</h1>{% if not r %}<p>No results yet. Run the analysis from the dashboard.</p>{% else %}
+<p><b>Source:</b> <a href="{{ r.dataset_url }}">{{ r.dataset_url }}</a> · {{ r.license }}</p><p><b>Subset:</b> {{ r.subset }} · <b>Rows:</b> {{ "{:,}".format(r.n_obs) }}</p>
+<h3>Full statistics tables</h3><div class="scroll"><table>
+<tr><th>Pond</th><th>Variable</th><th>n</th><th>Mean</th><th>Median</th><th>Std</th><th>Variance</th><th>Min</th><th>Max</th></tr>
+{% for d in r.results.descriptive %}<tr><td>{{ d.pond }}</td><td>{{ d.variable }}</td><td>{{ "{:,}".format(d.count) }}</td><td>{{ "%.2f"|format(d.mean) }}</td><td>{{ "%.2f"|format(d.median) }}</td><td>{{ "%.2f"|format(d.std) }}</td><td>{{ "%.2f"|format(d.variance) }}</td><td>{{ "%.2f"|format(d.min) }}</td><td>{{ "%.2f"|format(d.max) }}</td></tr>{% endfor %}</table></div>
+<h3>Downloads</h3><ul>{% for f in ['table_descriptive.csv','table_distribution.csv','table_outliers.csv','table_events.csv','table_lead_indicator.csv'] %}<li><a href="{{ url_for('outputs', kind='tables', name=f) }}">{{ f }}</a></li>{% endfor %}</ul>{% endif %}</div>{% endblock %}

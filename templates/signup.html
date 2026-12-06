@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% from "_field.html" import field %}{% block title %}Sign up{% endblock %}
+{% block content %}<div class="card auth"><h1>Create account</h1><form method="post" novalidate>{{ form.hidden_tag() }}
+{{ field(form.name) }}{{ field(form.email) }}{{ field(form.password, true) }}{{ field(form.confirm) }}
+<button class="btn" type="submit">Create account</button></form><p class="mut">Already registered? <a href="{{ url_for('signin') }}">Sign in</a></p></div>{% endblock %}

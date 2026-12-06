@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}About{% endblock %}{% block content %}
+<div class="card"><h1>About and methodology</h1>
+<p><b>Student:</b> Renier L. Cajida, BSECE 1-D, TUP Manila. <b>Topic:</b> AQU-01 Anoxic Event Prediction (Pillar 3, Aquaculture and Hydrobiology).</p>
+<h3>Data</h3><p>Udanor et al. IoT labelled aquaponics fish-pond dataset (Kaggle, CC BY 4.0), Ponds 3 and 4: temperature, turbidity, dissolved oxygen, pH, ammonia, nitrate.</p>
+<h3>Method</h3><ul>
+<li>Dissolved oxygen is labelled g/ml in the files; it is treated as mg/L and kept only within 0 to 20. Temperature is kept within 15 to 40 C and pH within 5 to 10. Ammonia and nitrate are excluded from the analysis because the gas-sensor readings include infinite and unit-less values.</li>
+<li>Low-DO event: hourly mean DO below 3 mg/L; an event is a run of consecutive low hours.</li>
+<li>Sample statistics use ddof = 1. Skewness g1 = m3 / m2<sup>1.5</sup> with divisor n.</li>
+<li>Outliers: IQR rule, 1.5 x IQR beyond Q1 and Q3.</li>
+<li>Correlation: Spearman rank (DO is skewed). Constant variables give undefined, not zero.</li>
+<li>Group comparison: Pond 3 vs Pond 4, Welch t and Cohen's d.</li></ul>
+<h3>Limitations</h3><p>Two ponds, one season, unit label uncertain, no oxygen ground truth from a second probe. Results screen risk; they are not a deployed forecast.</p></div>{% endblock %}

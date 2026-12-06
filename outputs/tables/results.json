@@ -1,0 +1,621 @@
+{
+  "title": "Anoxic Event Prediction in Aquaponics Catfish Ponds",
+  "topic_id": "AQU-01",
+  "dataset_url": "https://www.kaggle.com/datasets/ogbuokiriblessing/sensor-based-aquaponics-fish-pond-datasets",
+  "license": "CC BY 4.0",
+  "subset": "Ponds 3 and 4 (identical sensor layout)",
+  "n_obs": 240137,
+  "log": {
+    "rows_loaded": 259029,
+    "excluded_bad_timestamp": 47,
+    "values_coerced_to_nan": 0,
+    "missing_do_before": 0,
+    "duplicates_removed": 44,
+    "out_of_range_set_missing": {
+      "temperature": 16,
+      "turbidity": 0,
+      "do": 18801,
+      "ph": 5988,
+      "ammonia": 59569,
+      "nitrate": 57440
+    },
+    "rows_final": 240137,
+    "rows_final_by_pond": {
+      "Pond 3": 158736,
+      "Pond 4": 81401
+    }
+  },
+  "results": {
+    "descriptive": [
+      {
+        "pond": "Pond 3",
+        "variable": "do",
+        "count": 158736,
+        "mean": 6.177343879145248,
+        "median": 5.08,
+        "std": 3.917264107196829,
+        "variance": 15.344958085532571,
+        "min": 0.008,
+        "max": 19.998
+      },
+      {
+        "pond": "Pond 3",
+        "variable": "temperature",
+        "count": 158721,
+        "mean": 23.770903078357623,
+        "median": 23.75,
+        "std": 0.6053897435380975,
+        "variance": 0.36649674158112344,
+        "min": 22.3125,
+        "max": 26.5625
+      },
+      {
+        "pond": "Pond 3",
+        "variable": "ph",
+        "count": 152822,
+        "mean": 7.272137012864641,
+        "median": 7.3124,
+        "std": 0.20811451945296897,
+        "variance": 0.0433116532071402,
+        "min": 5.64641,
+        "max": 9.99976
+      },
+      {
+        "pond": "Pond 3",
+        "variable": "turbidity",
+        "count": 158736,
+        "mean": 84.82522553170044,
+        "median": 99.0,
+        "std": 25.50422478068963,
+        "variance": 650.4654816639429,
+        "min": 8.0,
+        "max": 100.0
+      },
+      {
+        "pond": "Pond 4",
+        "variable": "do",
+        "count": 81401,
+        "mean": 5.7767743885210265,
+        "median": 5.105,
+        "std": 4.015472021879479,
+        "variance": 16.12401555849687,
+        "min": 0.007,
+        "max": 19.998
+      },
+      {
+        "pond": "Pond 4",
+        "variable": "temperature",
+        "count": 81400,
+        "mean": 24.752094594594595,
+        "median": 24.6875,
+        "std": 0.6073282936406676,
+        "variance": 0.36884765625648497,
+        "min": 23.25,
+        "max": 26.625
+      },
+      {
+        "pond": "Pond 4",
+        "variable": "ph",
+        "count": 81349,
+        "mean": 7.715566874577438,
+        "median": 7.60746,
+        "std": 0.2568114020368956,
+        "variance": 0.06595209621615604,
+        "min": 7.0945,
+        "max": 9.99068
+      },
+      {
+        "pond": "Pond 4",
+        "variable": "turbidity",
+        "count": 81401,
+        "mean": 96.64287908010958,
+        "median": 100.0,
+        "std": 6.035143285978774,
+        "variance": 36.42295448229467,
+        "min": 80.0,
+        "max": 100.0
+      },
+      {
+        "pond": "Both",
+        "variable": "do",
+        "count": 240137,
+        "mean": 6.041559901223052,
+        "median": 5.08,
+        "std": 3.955367068285665,
+        "variance": 15.644928644878737,
+        "min": 0.007,
+        "max": 19.998
+      },
+      {
+        "pond": "Both",
+        "variable": "temperature",
+        "count": 240121,
+        "mean": 24.1035228384856,
+        "median": 24.0,
+        "std": 0.7635580130288685,
+        "variance": 0.5830208392605937,
+        "min": 22.3125,
+        "max": 26.625
+      },
+      {
+        "pond": "Both",
+        "variable": "ph",
+        "count": 234171,
+        "mean": 7.4261807493669165,
+        "median": 7.35779,
+        "std": 0.3094427435740351,
+        "variance": 0.09575481155062607,
+        "min": 5.64641,
+        "max": 9.99976
+      },
+      {
+        "pond": "Both",
+        "variable": "turbidity",
+        "count": 240137,
+        "mean": 88.83114222298104,
+        "median": 100.0,
+        "std": 21.76261155958216,
+        "variance": 473.61126189325915,
+        "min": 8.0,
+        "max": 100.0
+      }
+    ],
+    "distribution": [
+      {
+        "pond": "Pond 3",
+        "variable": "do",
+        "skewness": 1.487123780371216,
+        "range": 19.990000000000002,
+        "q1": 4.919,
+        "q3": 6.64725,
+        "iqr": 1.72825
+      },
+      {
+        "pond": "Pond 3",
+        "variable": "temperature",
+        "skewness": 0.7678748081990362,
+        "range": 4.25,
+        "q1": 23.375,
+        "q3": 24.125,
+        "iqr": 0.75
+      },
+      {
+        "pond": "Pond 3",
+        "variable": "ph",
+        "skewness": 0.4155097026223017,
+        "range": 4.35335,
+        "q1": 7.24885,
+        "q3": 7.34871,
+        "iqr": 0.09985999999999962
+      },
+      {
+        "pond": "Pond 3",
+        "variable": "turbidity",
+        "skewness": -1.7152958146589146,
+        "range": 92.0,
+        "q1": 84.0,
+        "q3": 100.0,
+        "iqr": 16.0
+      },
+      {
+        "pond": "Pond 4",
+        "variable": "do",
+        "skewness": 1.0391802912888433,
+        "range": 19.991,
+        "q1": 2.839,
+        "q3": 7.716,
+        "iqr": 4.877000000000001
+      },
+      {
+        "pond": "Pond 4",
+        "variable": "temperature",
+        "skewness": 0.514243981432818,
+        "range": 3.375,
+        "q1": 24.3125,
+        "q3": 25.125,
+        "iqr": 0.8125
+      },
+      {
+        "pond": "Pond 4",
+        "variable": "ph",
+        "skewness": 1.5855007090228668,
+        "range": 2.8961799999999993,
+        "q1": 7.54845,
+        "q3": 7.80266,
+        "iqr": 0.2542100000000005
+      },
+      {
+        "pond": "Pond 4",
+        "variable": "turbidity",
+        "skewness": -1.8297304699646668,
+        "range": 20.0,
+        "q1": 96.0,
+        "q3": 100.0,
+        "iqr": 4.0
+      },
+      {
+        "pond": "Both",
+        "variable": "do",
+        "skewness": 1.3199765985521392,
+        "range": 19.991,
+        "q1": 3.837,
+        "q3": 7.192,
+        "iqr": 3.355
+      },
+      {
+        "pond": "Both",
+        "variable": "temperature",
+        "skewness": 0.4972827910000409,
+        "range": 4.3125,
+        "q1": 23.5625,
+        "q3": 24.5625,
+        "iqr": 1.0
+      },
+      {
+        "pond": "Both",
+        "variable": "ph",
+        "skewness": 0.8313809552096041,
+        "range": 4.35335,
+        "q1": 7.29878,
+        "q3": 7.55753,
+        "iqr": 0.25875000000000004
+      },
+      {
+        "pond": "Both",
+        "variable": "turbidity",
+        "skewness": -2.2999152084277448,
+        "range": 92.0,
+        "q1": 90.0,
+        "q3": 100.0,
+        "iqr": 10.0
+      }
+    ],
+    "outliers": [
+      {
+        "pond": "Pond 3",
+        "variable": "do",
+        "lower_fence": 2.3266249999999995,
+        "upper_fence": 9.239625,
+        "n_low": 16664,
+        "n_high": 26462,
+        "pct": 27.168380203608507
+      },
+      {
+        "pond": "Pond 3",
+        "variable": "temperature",
+        "lower_fence": 22.25,
+        "upper_fence": 25.25,
+        "n_low": 0,
+        "n_high": 3427,
+        "pct": 2.159134582065385
+      },
+      {
+        "pond": "Pond 3",
+        "variable": "ph",
+        "lower_fence": 7.099060000000001,
+        "upper_fence": 7.498499999999999,
+        "n_low": 19753,
+        "n_high": 4243,
+        "pct": 15.701927732918037
+      },
+      {
+        "pond": "Pond 3",
+        "variable": "turbidity",
+        "lower_fence": 60.0,
+        "upper_fence": 124.0,
+        "n_low": 25115,
+        "n_high": 0,
+        "pct": 15.821867755266606
+      },
+      {
+        "pond": "Pond 4",
+        "variable": "do",
+        "lower_fence": -4.4765000000000015,
+        "upper_fence": 15.031500000000001,
+        "n_low": 0,
+        "n_high": 3002,
+        "pct": 3.6879153818749155
+      },
+      {
+        "pond": "Pond 4",
+        "variable": "temperature",
+        "lower_fence": 23.09375,
+        "upper_fence": 26.34375,
+        "n_low": 0,
+        "n_high": 1336,
+        "pct": 1.6412776412776413
+      },
+      {
+        "pond": "Pond 4",
+        "variable": "ph",
+        "lower_fence": 7.167134999999999,
+        "upper_fence": 8.183975,
+        "n_low": 1,
+        "n_high": 9004,
+        "pct": 11.069589054567357
+      },
+      {
+        "pond": "Pond 4",
+        "variable": "turbidity",
+        "lower_fence": 90.0,
+        "upper_fence": 106.0,
+        "n_low": 10975,
+        "n_high": 0,
+        "pct": 13.482635348460093
+      },
+      {
+        "pond": "Both",
+        "variable": "do",
+        "lower_fence": -1.1954999999999996,
+        "upper_fence": 12.224499999999999,
+        "n_low": 0,
+        "n_high": 22734,
+        "pct": 9.467095866109762
+      },
+      {
+        "pond": "Both",
+        "variable": "temperature",
+        "lower_fence": 22.0625,
+        "upper_fence": 26.0625,
+        "n_low": 0,
+        "n_high": 3711,
+        "pct": 1.545470825125666
+      },
+      {
+        "pond": "Both",
+        "variable": "ph",
+        "lower_fence": 6.910655,
+        "upper_fence": 7.945655,
+        "n_low": 8797,
+        "n_high": 12196,
+        "pct": 8.964816309449079
+      },
+      {
+        "pond": "Both",
+        "variable": "turbidity",
+        "lower_fence": 75.0,
+        "upper_fence": 115.0,
+        "n_low": 31527,
+        "n_high": 0,
+        "pct": 13.128755668639153
+      }
+    ],
+    "correlation": {
+      "Pond 3": {
+        "do": {
+          "do": 1.0,
+          "temperature": 0.13243746555720579,
+          "ph": 0.028649797762477242,
+          "turbidity": -0.2759580450077912
+        },
+        "temperature": {
+          "do": 0.13243746555720579,
+          "temperature": 1.0,
+          "ph": -0.047764514530918414,
+          "turbidity": -0.23273088257208596
+        },
+        "ph": {
+          "do": 0.02864979776247724,
+          "temperature": -0.047764514530918414,
+          "ph": 1.0,
+          "turbidity": 0.19079012257698127
+        },
+        "turbidity": {
+          "do": -0.27595804500779114,
+          "temperature": -0.23273088257208596,
+          "ph": 0.19079012257698125,
+          "turbidity": 1.0
+        }
+      },
+      "Pond 4": {
+        "do": {
+          "do": 1.0,
+          "temperature": 0.08811136066396595,
+          "ph": 0.21477486316839273,
+          "turbidity": -0.1323676309736405
+        },
+        "temperature": {
+          "do": 0.08811136066396595,
+          "temperature": 1.0,
+          "ph": 0.039013785945635114,
+          "turbidity": -0.16687622949418063
+        },
+        "ph": {
+          "do": 0.21477486316839273,
+          "temperature": 0.039013785945635114,
+          "ph": 1.0,
+          "turbidity": -0.37720858079340663
+        },
+        "turbidity": {
+          "do": -0.1323676309736405,
+          "temperature": -0.16687622949418063,
+          "ph": -0.37720858079340663,
+          "turbidity": 1.0
+        }
+      }
+    },
+    "groups": {
+      "a": "Pond 3",
+      "b": "Pond 4",
+      "n_a": 158736,
+      "n_b": 81401,
+      "mean_diff": 0.4005694906242212,
+      "t": 23.331907367594212,
+      "cohens_d": 0.10138875105193522
+    },
+    "events": [
+      {
+        "pond": "Pond 3",
+        "hours_observed": 1483,
+        "low_do_hours": 16,
+        "pct_low": 1.078894133513149,
+        "events": 7,
+        "longest_hours": 5
+      },
+      {
+        "pond": "Pond 4",
+        "hours_observed": 1246,
+        "low_do_hours": 288,
+        "pct_low": 23.113964686998393,
+        "events": 82,
+        "longest_hours": 47
+      }
+    ],
+    "lead": [
+      {
+        "pond": "Pond 3",
+        "n_pairs": 1458,
+        "next_low_rate_pct": 1.0973936899862824,
+        "spearman_do_now_vs_next_low": -0.1675115225727636,
+        "spearman_temp_now_vs_next_low": 0.06693185765570128,
+        "hit_rate_if_do_now_below_4_pct": 12.371134020618557
+      },
+      {
+        "pond": "Pond 4",
+        "n_pairs": 1206,
+        "next_low_rate_pct": 23.383084577114428,
+        "spearman_do_now_vs_next_low": -0.6224729804763104,
+        "spearman_temp_now_vs_next_low": 0.02450592866951737,
+        "hit_rate_if_do_now_below_4_pct": 58.04195804195804
+      }
+    ]
+  },
+  "preview": [
+    {
+      "pond": "Pond 3",
+      "raw_time": "2021-06-19 00:00:26 CET",
+      "temperature": 23.75,
+      "turbidity": 80.0,
+      "do": 4.195,
+      "ph": 7.094,
+      "ammonia": 4.531,
+      "nitrate": 114.0,
+      "date_only": false,
+      "time": "2021-06-19 00:00:26"
+    },
+    {
+      "pond": "Pond 3",
+      "raw_time": "2021-06-19 00:02:03 CET",
+      "temperature": 23.75,
+      "turbidity": 80.0,
+      "do": 10.31,
+      "ph": 7.076,
+      "ammonia": 5.215,
+      "nitrate": 113.0,
+      "date_only": false,
+      "time": "2021-06-19 00:02:03"
+    },
+    {
+      "pond": "Pond 3",
+      "raw_time": "2021-06-19 00:02:26 CET",
+      "temperature": 23.75,
+      "turbidity": 81.0,
+      "do": 1.196,
+      "ph": 7.072,
+      "ammonia": 5.417,
+      "nitrate": 100.0,
+      "date_only": false,
+      "time": "2021-06-19 00:02:26"
+    },
+    {
+      "pond": "Pond 3",
+      "raw_time": "2021-06-19 00:03:31 CET",
+      "temperature": 23.75,
+      "turbidity": 80.0,
+      "do": 2.338,
+      "ph": 7.09,
+      "ammonia": 5.459,
+      "nitrate": 112.0,
+      "date_only": false,
+      "time": "2021-06-19 00:03:31"
+    },
+    {
+      "pond": "Pond 3",
+      "raw_time": "2021-06-19 00:05:52 CET",
+      "temperature": 23.75,
+      "turbidity": 80.0,
+      "do": 4.177,
+      "ph": 7.076,
+      "ammonia": 5.417,
+      "nitrate": 113.0,
+      "date_only": false,
+      "time": "2021-06-19 00:05:52"
+    },
+    {
+      "pond": "Pond 3",
+      "raw_time": "2021-06-19 00:06:11 CET",
+      "temperature": 23.75,
+      "turbidity": 80.0,
+      "do": 1.696,
+      "ph": 7.099,
+      "ammonia": 5.315,
+      "nitrate": 113.0,
+      "date_only": false,
+      "time": "2021-06-19 00:06:11"
+    },
+    {
+      "pond": "Pond 3",
+      "raw_time": "2021-06-19 00:06:31 CET",
+      "temperature": 23.75,
+      "turbidity": 80.0,
+      "do": 13.06,
+      "ph": 7.04,
+      "ammonia": 5.48,
+      "nitrate": 111.0,
+      "date_only": false,
+      "time": "2021-06-19 00:06:31"
+    },
+    {
+      "pond": "Pond 3",
+      "raw_time": "2021-06-19 00:07:13 CET",
+      "temperature": 23.688,
+      "turbidity": 80.0,
+      "do": 1.303,
+      "ph": 7.085,
+      "ammonia": 5.826,
+      "nitrate": 112.0,
+      "date_only": false,
+      "time": "2021-06-19 00:07:13"
+    },
+    {
+      "pond": "Pond 3",
+      "raw_time": "2021-06-19 00:07:52 CET",
+      "temperature": 23.688,
+      "turbidity": 80.0,
+      "do": 1.597,
+      "ph": 7.09,
+      "ammonia": 5.715,
+      "nitrate": 110.0,
+      "date_only": false,
+      "time": "2021-06-19 00:07:52"
+    },
+    {
+      "pond": "Pond 3",
+      "raw_time": "2021-06-19 00:08:31 CET",
+      "temperature": 23.688,
+      "turbidity": 80.0,
+      "do": 11.676,
+      "ph": 7.094,
+      "ammonia": 5.65,
+      "nitrate": 109.0,
+      "date_only": false,
+      "time": "2021-06-19 00:08:31"
+    }
+  ],
+  "period": [
+    "2021-06-19 00:00:22",
+    "2021-10-12 15:05:46"
+  ],
+  "generated": "2026-12-06 11:14:15",
+  "timing": {
+    "Load": 0.795,
+    "Standardize": 2.192,
+    "Filter": 0.319,
+    "Clean": 1.471,
+    "Analyze": 2.508,
+    "Visualize": 9.006,
+    "Present": 0.007,
+    "Export": 2.843,
+    "Total": 19.144
+  }
+}

@@ -1,0 +1,2 @@
+{% macro field(f, toggle=false) %}<div class="field">{{ f.label }}{{ f(autocomplete="off") }}{% if toggle %}<button type="button" data-toggle="{{ f.id }}" style="margin-top:.3rem">show / hide</button>{% endif %}
+{% for e in f.errors %}<p class="err">{{ e }}</p>{% endfor %}</div>{% endmacro %}
